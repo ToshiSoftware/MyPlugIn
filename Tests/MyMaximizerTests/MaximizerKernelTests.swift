@@ -9,6 +9,8 @@ final class MaximizerKernelTests: XCTestCase {
     private func makeKernel(_ settings: [MaximizerParameter: Float] = [:],
                             sampleRate: Double = 48_000) -> MaximizerKernel {
         let kernel = MaximizerKernel()
+        // These tests are about CLASSIC; MaximizerModernTests covers MODERN.
+        kernel.setTarget(.mode, 0)
         for (parameter, value) in settings { kernel.setTarget(parameter, value) }
         kernel.prepare(sampleRate: sampleRate, maximumFrames: block)
         return kernel

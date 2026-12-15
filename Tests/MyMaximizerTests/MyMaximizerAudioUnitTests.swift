@@ -6,9 +6,9 @@ import MyPlugInCore
 final class MyMaximizerAudioUnitTests: XCTestCase {
     func testParametersAreUniqueAndComplete() {
         let parameters = MaximizerParameter.allCases
-        XCTAssertEqual(parameters.map(\.rawValue), [0, 10, 22, 31, 30, 20])
+        XCTAssertEqual(parameters.map(\.rawValue), [1, 0, 10, 22, 24, 31, 30, 20])
         XCTAssertEqual(parameters.map(\.identifier),
-                       ["input_gain", "upward", "threshold", "attack", "release", "output_level"])
+                       ["mode", "input_gain", "upward", "threshold", "character", "attack", "release", "output_level"])
         XCTAssertEqual(MaximizerParameter.threshold.defaultValue, -0.1)
         XCTAssertEqual(MaximizerParameter.threshold.range, -30...0)
         XCTAssertTrue(parameters.allSatisfy { $0.rawValue < MaximizerParameter.addressCount })
@@ -34,6 +34,42 @@ final class MyMaximizerAudioUnitTests: XCTestCase {
         XCTAssertEqual(MaximizerParameter.release.displayString(for: 50), "50 ms")
         XCTAssertEqual(MaximizerParameter.release.value(fromDisplayString: "120 ms"), 120)
         XCTAssertEqual(MaximizerParameter.release.value(fromDisplayString: "5"), 10)
+    }
+
+    func testModeNames() {
+        XCTAssertEqual(MaximizerParameter.mode.displayString(for: 1), "MODERN")
+        XCTAssertEqual(MaximizerParameter.mode.value(fromDisplayString: "Classic"), 0)
+        XCTAssertEqual(MaximizerParameter.mode.valueStrings, ["CLASSIC", "MODERN"])
+        XCTAssertEqual(MaximizerParameter.character.displayString(for: 4), "4.0")
+    }
+
+    /// A new instance is MODERN; a project saved before MODERN existed
+    /// keeps its sound; newer ones restore what they were set to.
+    func testStatesWithoutAModeAreClassic() throws {
+        func makeUnit() throws -> MyMaximizerAudioUnit {
+            try MyMaximizerAudioUnit(componentDescription: MyMaximizerAudioUnit.componentDescription)
+        }
+        let unit = try makeUnit()
+        XCTAssertEqual(unit.maximizerKernel.target(.mode), 1)
+        XCTAssertEqual(unit.maximizerKernel.target(.character), 4)
+        unit.parameterTree?.parameter(withAddress: MaximizerParameter.inputGain.address)?.value = 7
+
+        var old = try XCTUnwrap(unit.fullState)
+        var values = try XCTUnwrap(old["MyMaximizerParameters"] as? [String: NSNumber])
+        values["mode"] = nil
+        values["character"] = nil
+        old["MyMaximizerParameters"] = values
+        let opened = try makeUnit()
+        opened.fullState = old
+        XCTAssertEqual(opened.maximizerKernel.target(.mode), 0)
+        XCTAssertEqual(opened.maximizerKernel.target(.inputGain), 7)
+
+        for mode: Float in [0, 1] {
+            unit.parameterTree?.parameter(withAddress: MaximizerParameter.mode.address)?.value = mode
+            let restored = try makeUnit()
+            restored.fullState = unit.fullState
+            XCTAssertEqual(restored.maximizerKernel.target(.mode), mode)
+        }
     }
 
     func testReleaseFaderIsLogarithmic() {

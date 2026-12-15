@@ -8,7 +8,7 @@ as AUv3 extensions for other hosts (Logic, ...).
 | MyReverb | `MRev` | Plate reverb: HPF, LPF, RT, PD, WIDTH, MIX ([Docs/MyReverb.md](Docs/MyReverb.md)) |
 | MyDelay | `MDly` | Mono / Stereo / Doubler / Ping-Pong delay ([Docs/MyDelay.md](Docs/MyDelay.md)) |
 | MyChannelStrip | `MStp` | 4-band EQ with spectrum, compressor, output gain ([Docs/MyChannelStrip.md](Docs/MyChannelStrip.md)) |
-| MyMaximizer | `MMax` | Mastering limiter: input gain, upward compression, look-ahead ceiling with attack/release (10 ms latency), history graph ([Docs/MyMaximizer.md](Docs/MyMaximizer.md)) |
+| MyMaximizer | `MMax` | Mastering limiter: input gain, upward compression, look-ahead ceiling (10 ms latency), CLASSIC (attack/release) and MODERN (CHARACTER) modes, history graph ([Docs/MyMaximizer.md](Docs/MyMaximizer.md)) |
 | MyChorusPan | `MChP` | Modulation in three modes, each with its own settings and an INIT button for the recommended ones: Chorus Pedal, Flanger Pedal, Auto Pan; SPEED lamp ([Docs/MyChorusPan.md](Docs/MyChorusPan.md)) |
 | MyTuner | `MTun` | Chromatic / guitar tuner with a needle or strobe display and calibration (430–450 Hz); passes the sound through. MyDAW opens it from the transport bar, not as an insert ([Docs/MyTuner.md](Docs/MyTuner.md)) |
 | MyDeEsser | `MDes` | Split-band de-esser: LR4 crossover (FREQ), look-ahead limiter on the consonant band only (2 ms latency), STEREO LINK, LISTEN, band graph and SIB / GR meters ([Docs/MyDeEsser.md](Docs/MyDeEsser.md)) |
