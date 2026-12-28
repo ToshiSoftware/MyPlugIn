@@ -66,6 +66,78 @@ final class ChannelStripKernelTests: XCTestCase {
         zip(samples, samples.dropFirst()).map { abs($1 - $0) }.max() ?? 0
     }
 
+    // MARK: Stereo section
+
+    func testPhaseAndSwap() {
+        let left = noise(2_400, seed: 1)
+        let right = noise(2_400, seed: 2)
+        var out = render(makeKernel([.phaseLeft: 1]), left, right)
+        XCTAssertTrue(out.0 == left.map { -$0 })
+        XCTAssertTrue(out.1 == right)
+        out = render(makeKernel([.phaseRight: 1]), left, right)
+        XCTAssertTrue(out.0 == left)
+        XCTAssertTrue(out.1 == right.map { -$0 })
+        out = render(makeKernel([.swap: 1]), left, right)
+        XCTAssertTrue(out.0 == right)
+        XCTAssertTrue(out.1 == left)
+        // PHASE L is the input's left, which comes out on the right.
+        out = render(makeKernel([.swap: 1, .phaseLeft: 1]), left, right)
+        XCTAssertTrue(out.0 == right)
+        XCTAssertTrue(out.1 == left.map { -$0 })
+    }
+
+    func testWidth() {
+        let left = noise(2_400, seed: 1)
+        let right = noise(2_400, seed: 2)
+        for width: Float in [0, 50, 150, 200] {
+            let (outLeft, outRight) = render(makeKernel([.width: width]), left, right)
+            for i in left.indices {
+                let mid = (left[i] + right[i]) / 2
+                let side = (left[i] - right[i]) / 2 * width / 100
+                XCTAssertEqual(outLeft[i], mid + side, accuracy: 1e-6)
+                XCTAssertEqual(outRight![i], mid - side, accuracy: 1e-6)
+            }
+        }
+        // Identical channels, one inverted, in mono: silence.
+        let (silent, _) = render(makeKernel([.width: 0, .phaseLeft: 1]), left, left)
+        XCTAssertEqual(silent.map(abs).max()!, 0, accuracy: 1e-6)
+    }
+
+    func testStereoSectionInMonoOnlyInverts() {
+        let left = noise(2_400)
+        XCTAssertTrue(render(makeKernel([.width: 0, .swap: 1, .phaseRight: 1]), left).0 == left)
+        XCTAssertTrue(render(makeKernel([.phaseLeft: 1]), left).0 == left.map { -$0 })
+    }
+
+    func testStereoChangesDoNotClickAndStopComputing() {
+        let changes: [(ChannelStripParameter, Float)] = [(.phaseLeft, 1), (.phaseRight, 1), (.swap, 1), (.width, 0), (.width, 200)]
+        let left = sine(200, amplitude: 0.5, seconds: 0.5)
+        let right = sine(300, amplitude: 0.4, seconds: 0.5)
+        for (parameter, value) in changes {
+            let kernel = makeKernel()
+            _ = render(kernel, left, right)
+            XCTAssertFalse(kernel.isStereoActive)
+            kernel.setTarget(parameter, value)
+            let on = render(kernel, left, right)
+            XCTAssertTrue(kernel.isStereoActive)
+            kernel.setTarget(parameter, parameter.defaultValue)
+            let off = render(kernel, left, right)
+            for channel in [on.0, on.1!, off.0, off.1!] { XCTAssertLessThan(largestStep(channel), 0.04, "\(parameter)") }
+            XCTAssertFalse(kernel.isStereoActive)
+            XCTAssertTrue(render(kernel, left, right).0 == left)
+        }
+    }
+
+    /// Back at 0 dB the output gain passes the input bit for bit again.
+    func testOutputGainSettlesOnUnity() {
+        let kernel = makeKernel([.outputGain: 6])
+        let signal = noise(24_000)
+        _ = render(kernel, signal)
+        kernel.setTarget(.outputGain, 0)
+        _ = render(kernel, signal)
+        XCTAssertTrue(render(kernel, signal).0 == signal)
+    }
+
     // MARK: Flat costs nothing
 
     func testDefaultsPassInputBitForBitAndComputeNothing() {

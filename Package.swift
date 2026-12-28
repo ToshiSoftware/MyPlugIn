@@ -19,6 +19,8 @@ let plugIns = [
     "MyChorusPan",
     "MyTuner",
     "MyDeEsser",
+    "MyExpander",
+    "MyOverDrive",
     // new-plugin.sh: plug-ins
 ]
 

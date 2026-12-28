@@ -97,6 +97,34 @@ func runSibilance(_ kernel: DeEsserKernel) {
 }
 #endif
 
+#if canImport(MyExpander)
+import MyExpander
+#endif
+#if canImport(MyOverDrive)
+import MyOverDrive
+#endif
+
+/// A steady tone rendered while the editor polls, so graphs show a level.
+func runTone(_ kernel: any MyFXKernel, decibels: Double) {
+    let rate = 48_000.0
+    kernel.prepare(sampleRate: rate, maximumFrames: 512)
+    for _ in 0..<12 {
+        for _ in 0..<4 {
+            let signal: [Float] = (0..<400).map {
+                Float(pow(10, decibels / 20) * sin(2 * .pi * 240 * Double($0) / rate))
+            }
+            var output = signal
+            signal.withUnsafeBufferPointer { input in
+                output.withUnsafeMutableBufferPointer { out in
+                    kernel.process(inputLeft: input.baseAddress!, inputRight: input.baseAddress!,
+                                   outputLeft: out.baseAddress!, outputRight: nil, frameCount: 400)
+                }
+            }
+        }
+        RunLoop.main.run(until: Date().addingTimeInterval(1.0 / 30))
+    }
+}
+
 // Writes each effect's editor to <output folder>/<Name>.png, with sample
 // meter levels, to check the look without a host:
 //   swift run MyPlugInSnapshots <output folder>
@@ -121,7 +149,9 @@ let manualSetups: [String: (channel: String, values: [String: Float])] = [
     "MyMaximizer": ("MASTER", ["input_gain": 6, "threshold": -3]),
     "MyChorusPan": ("Guitar", [:]),
     "MyTuner": ("", [:]),
-    "MyDeEsser": ("Vocal", ["threshold": -13])
+    "MyDeEsser": ("Vocal", ["threshold": -13]),
+    "MyExpander": ("Guitar", [:]),
+    "MyOverDrive": ("Guitar", ["softness": 60, "crush_on": 1, "crush_bits": 4, "crush_rate": 6_000])
 ]
 try FileManager.default.createDirectory(at: outputFolder, withIntermediateDirectories: true)
 let application = NSApplication.shared
@@ -165,6 +195,16 @@ for plugIn in MyPlugInCatalog.plugIns {
     #if canImport(MyDeEsser)
     if let deEsser = unit as? MyDeEsserAudioUnit {
         runSibilance(deEsser.deEsserKernel)
+    }
+    #endif
+    #if canImport(MyExpander)
+    if let expander = unit as? MyExpanderAudioUnit {
+        runTone(expander.expanderKernel, decibels: -49)
+    }
+    #endif
+    #if canImport(MyOverDrive)
+    if let overDrive = unit as? MyOverDriveAudioUnit {
+        runTone(overDrive.overDriveKernel, decibels: -12)
     }
     #endif
     let view = controller.view

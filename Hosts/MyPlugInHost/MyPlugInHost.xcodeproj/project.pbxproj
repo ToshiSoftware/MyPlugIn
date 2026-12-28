@@ -35,6 +35,26 @@
 			path = HostApp;
 			sourceTree = "<group>";
 		};
+		08445ABCFCA987254956CB3F /* MyOverDriveExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35A79E126CD11A68DA3E5906;
+			buildPhases = (
+				B02AD83CBB87FC5EC179DC7C,
+				D8F4BFFFDE05A645C83E6400,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MyOverDriveExtension;
+			packageProductDependencies = (
+				D84974D1DFB109878A31475E,
+				E3A32BD9B5D08CEECA7428EB,
+			);
+			productName = MyOverDriveExtension;
+			productReference = 4561F30FF349D540E3ADD241;
+			productType = "com.apple.product-type.app-extension";
+		};
 		08A266D529986701F8918289 /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4EE75FE1962F3F8EA4F10FFD; };
 		0948A02AF834D143C388DF05 /* MyDeEsserExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E0A9C9B31EDACA36B83940; };
 		0952E07E9BEDD19B4C8B4610 /* MyPlugInCore */ = {
@@ -58,10 +78,33 @@
 			target = B4DFEBBC746C5DAECB4ED91B;
 			targetProxy = E22BC4616C117D499372AF7A;
 		};
+		138DA8292D7FA05A2A37CE2E /* MyExpanderExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF33D08EF30223670499562; };
 		1728D1CD58E24B3084BD7FD5 /* MyChannelStripExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyChannelStripExtension.swift"; sourceTree = "<group>"; };
 		18224AF4112E49BF46807C55 /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = 03017EC07352B241C3BF9DFC; };
+		1AF33D08EF30223670499562 /* MyExpanderExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyExpanderExtension.swift"; sourceTree = "<group>"; };
 		1D589BCE2FC897084B0723C1 /* MyMaximizer in Frameworks */ = {isa = PBXBuildFile; productRef = D66FC61E5094BE19CB0307D4; };
 		1D658DA8BF7FC88C9543486E /* MyDelayExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyDelayExtension.swift"; sourceTree = "<group>"; };
+		220E228441BDED224B4AA8A3 /* MyOverDriveExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4561F30FF349D540E3ADD241; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2289D9A0E390BD7AEF16B51A /* MyExpanderExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51FAA5B2C1D4773D7F4A6796;
+			buildPhases = (
+				4147BF212A3729CE7C73E844,
+				AB85357737800826C1ED346E,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MyExpanderExtension;
+			packageProductDependencies = (
+				BDDC79CF28123C72CECB20A3,
+				68C131A2D923959186938310,
+			);
+			productName = MyExpanderExtension;
+			productReference = 87E69BD62CC8A1F1F10CC78E;
+			productType = "com.apple.product-type.app-extension";
+		};
 		26DC57C00E2C8903D9C9543B /* MyPlugInCatalog */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EFE90A8E604A7C840E88D03A;
@@ -78,6 +121,8 @@
 				E48655A2E65CD0259AE6BF19,
 				60B6137DA22FDB76A5683F34,
 				8C111C12058A0F6F23196F80,
+				87E69BD62CC8A1F1F10CC78E,
+				4561F30FF349D540E3ADD241,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,6 +134,23 @@
 			target = D24CF60DD9F84DCC2B9DF8FA;
 			targetProxy = 3F17C14C4957612D7AEFED25;
 		};
+		326C38744B856D82AF9C49C2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 08445ABCFCA987254956CB3F;
+			remoteInfo = MyOverDriveExtension;
+		};
+		35A79E126CD11A68DA3E5906 /* Build configuration list for MyOverDriveExtension */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8AE2A2977F8F69C52B0E6DA6,
+				F168C612400A7E18A9488F14,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38A319CBF94C165FA01AE469 /* MyExpanderExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 87E69BD62CC8A1F1F10CC78E; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		38F2644EDD9956A7D1EDA0B9 /* MyChannelStripExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyChannelStripExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B254D0976881176D2A57E79 /* MyDeEsserExtension Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -128,6 +190,16 @@
 			remoteGlobalIDString = D24CF60DD9F84DCC2B9DF8FA;
 			remoteInfo = MyMaximizerExtension;
 		};
+		4147BF212A3729CE7C73E844 /* MyExpanderExtension Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				138DA8292D7FA05A2A37CE2E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		425A66F6BF153F7D7DEDAE88 /* MyOverDriveExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E3C79CCF7009428CA3AC55; };
+		4561F30FF349D540E3ADD241 /* MyOverDriveExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyOverDriveExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
@@ -156,6 +228,8 @@
 				FAD47953BD0A7DCD28DAD20D,
 				64D5EE292CF9BB61871C3D20,
 				B4DFEBBC746C5DAECB4ED91B,
+				2289D9A0E390BD7AEF16B51A,
+				08445ABCFCA987254956CB3F,
 			);
 		};
 		474188EBA5200E0D24721220 /* MyChannelStripExtension */ = {
@@ -209,6 +283,13 @@
 			path = MyDeEsser;
 			sourceTree = "<group>";
 		};
+		4B503AF8926A85D71798ACA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 2289D9A0E390BD7AEF16B51A;
+			remoteInfo = MyExpanderExtension;
+		};
 		4CDDD75AF45B55C4A02D57C0 /* MyPlugIn */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CF7975C3E9E26F9456316D50;
@@ -227,6 +308,8 @@
 				C7A05E28E41580BEB2018FF1,
 				90DC0435BD51FDCEA0766D71,
 				1233D275E6061FA3F1A67622,
+				5ECB72CFB5D003A698406708,
+				6C6A2C0956DEB0F72CF58A84,
 			);
 			name = MyPlugIn;
 			packageProductDependencies = (
@@ -257,6 +340,16 @@
 			package = EFE90A8E604A7C840E88D03A;
 			productName = MyChannelStrip;
 		};
+		51FAA5B2C1D4773D7F4A6796 /* Build configuration list for MyExpanderExtension */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8376082495C5083AD71EDE9B,
+				D64873583DD89743E1F2FBAD,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5283038CE7BD69CB45E64FCC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		53189AE33A7DF65767A2EC13 /* Build configuration list for MyMaximizerExtension */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -267,6 +360,15 @@
 			defaultConfigurationName = Release;
 		};
 		538D794F2F8DE1340CE1120E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		542230E4CB7D3D7635A2B397 /* MyOverDrive */ = {
+			isa = PBXGroup;
+			children = (
+				87E3C79CCF7009428CA3AC55,
+				5283038CE7BD69CB45E64FCC,
+			);
+			path = MyOverDrive;
+			sourceTree = "<group>";
+		};
 		54F642F5CE286C27BBF49A73 /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0952E07E9BEDD19B4C8B4610; };
 		5A6F0CB31060DFD1EAB054B1 /* Build configuration list for MyReverbExtension */ = {
 			isa = XCConfigurationList;
@@ -299,6 +401,8 @@
 				F674F5AC2A98DFEA48350D63,
 				2F321BC1C4FD590FE3B63704,
 				5E8DDCC0961F6300D1AA97C1,
+				38A319CBF94C165FA01AE469,
+				220E228441BDED224B4AA8A3,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,6 +416,20 @@
 				B8BAE31F6E8DFE12E28E7240,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5ECB72CFB5D003A698406708 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2289D9A0E390BD7AEF16B51A;
+			targetProxy = 4B503AF8926A85D71798ACA3;
+		};
+		5ECDDD8B8D64004EB8E67328 /* MyExpander */ = {
+			isa = PBXGroup;
+			children = (
+				1AF33D08EF30223670499562,
+				D3A2EBF2FEB7553138C33ADD,
+			);
+			path = MyExpander;
+			sourceTree = "<group>";
 		};
 		601BE1CC4203AD4F3D3717C4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -359,12 +477,22 @@
 		};
 		665F649C39EAEF1898011898 /* MyChannelStripExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 38F2644EDD9956A7D1EDA0B9; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		687870ECB8739D56D9CD3075 /* MyPlugIn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyPlugIn.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68C131A2D923959186938310 /* MyExpander */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EFE90A8E604A7C840E88D03A;
+			productName = MyExpander;
+		};
 		6AFE22E70BE079CBB63426F8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 			};
 			name = Release;
+		};
+		6C6A2C0956DEB0F72CF58A84 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 08445ABCFCA987254956CB3F;
+			targetProxy = 326C38744B856D82AF9C49C2;
 		};
 		709AD7FA2468A2E86A3A639A /* MyChannelStrip */ = {
 			isa = PBXGroup;
@@ -448,6 +576,23 @@
 			name = Debug;
 		};
 		830676AC7A75D04617FF52C0 /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = E6A5EC5B76911C9C9CBEF08B; };
+		8376082495C5083AD71EDE9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extensions/Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LUU4H2M28;
+				INFOPLIST_FILE = "Extensions/MyExpander/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tokada.MyPlugIn.MyExpander;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 		855CA284779D93212C79C14A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		85EB5BCE370EA7516DB991AE /* MyChorusPanExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyChorusPanExtension.swift"; sourceTree = "<group>"; };
 		870F1CA8C701A9A77C8077F0 /* Build configuration list for MyDeEsserExtension */ = {
@@ -458,6 +603,25 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		87E3C79CCF7009428CA3AC55 /* MyOverDriveExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyOverDriveExtension.swift"; sourceTree = "<group>"; };
+		87E69BD62CC8A1F1F10CC78E /* MyExpanderExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyExpanderExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AE2A2977F8F69C52B0E6DA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extensions/Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LUU4H2M28;
+				INFOPLIST_FILE = "Extensions/MyOverDrive/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tokada.MyPlugIn.MyOverDrive;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
 		};
 		8C111C12058A0F6F23196F80 /* MyDeEsserExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyDeEsserExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8D852095880486B9222FF294 /* Release */ = {
@@ -505,6 +669,7 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		91E0A9C9B31EDACA36B83940 /* MyDeEsserExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyDeEsserExtension.swift"; sourceTree = "<group>"; };
+		95122E859E63307AD2CEFEBA /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = D84974D1DFB109878A31475E; };
 		966D6CC6D3CB71626E6E8BAC /* MyMaximizerExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyMaximizerExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		98505BC664B74CA6D56EDFEA /* MyDeEsserExtension Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -574,7 +739,18 @@
 			remoteInfo = MyChannelStripExtension;
 		};
 		A5C082C286FAD3415EC7EFF6 /* MyDelay in Frameworks */ = {isa = PBXBuildFile; productRef = BD1EBA95CC54674F0ADF05F3; };
+		A61B4359293F795321D8683F /* MyExpander in Frameworks */ = {isa = PBXBuildFile; productRef = 68C131A2D923959186938310; };
 		A81A558A4E0BA921889AD0D8 /* MyDeEsser in Frameworks */ = {isa = PBXBuildFile; productRef = C5EE45E19F1C934603F060B3; };
+		AB85357737800826C1ED346E /* MyExpanderExtension Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0E2ABEC22BD27C5F829324C,
+				A61B4359293F795321D8683F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEC9A54A82C15113D8263A36 /* MyOverDrive in Frameworks */ = {isa = PBXBuildFile; productRef = E3A32BD9B5D08CEECA7428EB; };
 		AFECF41D43FBC91423C1FAE1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -591,6 +767,14 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		B02AD83CBB87FC5EC179DC7C /* MyOverDriveExtension Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				425A66F6BF153F7D7DEDAE88,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B4DFEBBC746C5DAECB4ED91B /* MyDeEsserExtension */ = {
 			isa = PBXNativeTarget;
@@ -647,6 +831,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = EFE90A8E604A7C840E88D03A;
 			productName = MyDelay;
+		};
+		BDDC79CF28123C72CECB20A3 /* MyPlugInCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EFE90A8E604A7C840E88D03A;
+			productName = MyPlugInCore;
 		};
 		BEFADD3D3C2741BDBA546448 /* MyChannelStripExtension Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -827,6 +1016,7 @@
 			remoteGlobalIDString = BAF9131270C4FC25C32E3E63;
 			remoteInfo = MyDelayExtension;
 		};
+		D3A2EBF2FEB7553138C33ADD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		D3D1F608E81B8B8CA5838914 /* MyChorusPanExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EB5BCE370EA7516DB991AE; };
 		D404AF6BD92259B4C1B3E7A2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -843,12 +1033,34 @@
 			name = Debug;
 		};
 		D48FB5BC1EB30799780B1081 /* MyMaximizerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyMaximizerExtension.swift"; sourceTree = "<group>"; };
+		D64873583DD89743E1F2FBAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extensions/Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LUU4H2M28;
+				INFOPLIST_FILE = "Extensions/MyExpander/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tokada.MyPlugIn.MyExpander;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		D66FC61E5094BE19CB0307D4 /* MyMaximizer */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EFE90A8E604A7C840E88D03A;
 			productName = MyMaximizer;
 		};
 		D7D9CDA934BA2677DDAFCF49 /* MyPlugInApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03537EF08E582844AEB2655; };
+		D84974D1DFB109878A31475E /* MyPlugInCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EFE90A8E604A7C840E88D03A;
+			productName = MyPlugInCore;
+		};
 		D852F7EDB721B8EBC6297634 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -865,6 +1077,15 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
+		};
+		D8F4BFFFDE05A645C83E6400 /* MyOverDriveExtension Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95122E859E63307AD2CEFEBA,
+				AEC9A54A82C15113D8263A36,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		D90B6B9B89BD1C57C6E71251 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -915,6 +1136,7 @@
 			sourceTree = "<group>";
 		};
 		E02AD90A2A189B482124E381 /* MyReverbExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494B19F87E5706E399170CBF; };
+		E0E2ABEC22BD27C5F829324C /* MyPlugInCore in Frameworks */ = {isa = PBXBuildFile; productRef = BDDC79CF28123C72CECB20A3; };
 		E22BC4616C117D499372AF7A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 46F86FAA6BBF9AC94A7E4595;
@@ -942,9 +1164,16 @@
 				DD196E2BC868A622406CA702,
 				E27227B92167CAC911CEFDC2,
 				4B448B09AF83737854F84ED9,
+				5ECDDD8B8D64004EB8E67328,
+				542230E4CB7D3D7635A2B397,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
+		};
+		E3A32BD9B5D08CEECA7428EB /* MyOverDrive */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EFE90A8E604A7C840E88D03A;
+			productName = MyOverDrive;
 		};
 		E48655A2E65CD0259AE6BF19 /* MyChorusPanExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyChorusPanExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6A5EC5B76911C9C9CBEF08B /* MyPlugInCore */ = {
@@ -990,6 +1219,23 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		F168C612400A7E18A9488F14 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extensions/Extension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LUU4H2M28;
+				INFOPLIST_FILE = "Extensions/MyOverDrive/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tokada.MyPlugIn.MyOverDrive;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
 		};
 		F2FAAE6C4FCFDB1A45E28E56 /* MyTunerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyTunerExtension.swift"; sourceTree = "<group>"; };
 		F4A00A737AD874278D0FB8DF /* MyReverb */ = {
