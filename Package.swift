@@ -21,6 +21,7 @@ let plugIns = [
     "MyDeEsser",
     "MyExpander",
     "MyOverDrive",
+    "MyAmbient",
     // new-plugin.sh: plug-ins
 ]
 

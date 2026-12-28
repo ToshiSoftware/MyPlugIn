@@ -14,6 +14,7 @@ as AUv3 extensions for other hosts (Logic, ...).
 | MyDeEsser | `MDes` | Split-band de-esser: LR4 crossover (FREQ), look-ahead limiter on the consonant band only (2 ms latency), STEREO LINK, LISTEN, band graph and SIB / GR meters ([Docs/MyDeEsser.md](Docs/MyDeEsser.md)) |
 | MyExpander | `MExp` | Expander for use as a noise gate: THRESH, RATIO, RANGE, ATTACK / HOLD / RELEASE, LOOK AHEAD (2 ms latency), draggable curve with the level now, GR meter ([Docs/MyExpander.md](Docs/MyExpander.md)) |
 | MyOverDrive | `MOvd` | Clipping from hard to soft at 4x oversampling, ASYM, bit crusher (BITS, RATE), LOW CUT, TONE, LEVEL, MIX, and a picture of a sine before and after ([Docs/MyOverDrive.md](Docs/MyOverDrive.md)) |
+| MyAmbient | `MAmb` | Studio room ambience for dry sources: BOOTH / STUDIO / WOOD / STONE, SIZE, MIC, DECAY, TONE, LOW CUT, WIDTH, ROOM, ROOM ONLY; the room from above and a graph of its reflections ([Docs/MyAmbient.md](Docs/MyAmbient.md)) |
 
 In MyDAW they are "MyDAW: MyReverb" etc. (`aufx` subtype `MyDA`); in other
 hosts "Toka: MyReverb" etc. (`aufx` subtype `Toka`). Subtypes, parameter

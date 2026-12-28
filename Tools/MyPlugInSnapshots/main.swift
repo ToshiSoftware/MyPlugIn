@@ -151,7 +151,8 @@ let manualSetups: [String: (channel: String, values: [String: Float])] = [
     "MyTuner": ("", [:]),
     "MyDeEsser": ("Vocal", ["threshold": -13]),
     "MyExpander": ("Guitar", [:]),
-    "MyOverDrive": ("Guitar", ["softness": 60, "crush_on": 1, "crush_bits": 4, "crush_rate": 6_000])
+    "MyOverDrive": ("Guitar", ["softness": 60, "crush_on": 1, "crush_bits": 4, "crush_rate": 6_000]),
+    "MyAmbient": ("Guitar", ["type": 2, "size": 50])
 ]
 try FileManager.default.createDirectory(at: outputFolder, withIntermediateDirectories: true)
 let application = NSApplication.shared
