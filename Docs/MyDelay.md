@@ -20,6 +20,15 @@ Stereo delay. Sources: `Sources/MyDelay`; tests: `Tests/MyDelayTests`.
 | NOTE | 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1 bar, 2 bars, 4 bars | 1/4 |
 | TYPE | Normal, Triplet (x 2/3), Dotted (x 1.5) | Normal |
 
+Echo pattern (`DelayPatternGraph`, between the meters and the SYNC row; editor
+300 x 540): the echoes of one short sound, time across, the left output in the
+upper lane and the right in the lower, bars from 0 to -48 dB. White is the dry
+sound (an outline at MIX 100 %). Colors tell the input an echo comes from: L
+or R (Stereo Delay), or L+R, drawn for a sound in the centre. The axis is the
+shortest round length (5 ms to 50 s) with room for four echoes. The echoes are
+worked out by `DelayPattern`, which a test compares with the kernel's output.
+Display only: nothing to drag.
+
 Tempo sync (2026-10-14): with SYNC on, the TIME fader steps through the note
 lengths (shortest at the bottom; value shown as "1/8", "1/8T", "1/8D"), and
 TIME = note length x type at the host's tempo, from the AU musical context

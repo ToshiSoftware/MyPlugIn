@@ -238,6 +238,43 @@ final class MyReverbAudioUnitTests: XCTestCase {
         }
         wait(for: [delivered], timeout: 2)
         let editor = try XCTUnwrap(controller as? MyFXEditorViewController)
-        XCTAssertEqual(editor.view.frame.size, NSSize(width: 300, height: 424))
+        XCTAssertEqual(editor.view.frame.size, NSSize(width: 300, height: 609))
+    }
+
+    func testDecayGraphScale() {
+        let size = CGSize(width: 278, height: 104)
+        for rt in [0.1, 0.3, 2, 2.4, 9, 60] {
+            let scale = ReverbDecayScale(size: size, reverbTime: rt, preDelay: 1)
+            XCTAssertLessThanOrEqual(scale.x(rt), size.width, "\(rt)")
+            XCTAssertGreaterThan(scale.x(rt) - scale.start, (size.width - scale.lastStart) * 0.3, "\(rt)")
+            XCTAssertTrue((2...5).contains(scale.ticks.count), "\(rt)")
+        }
+        let none = ReverbDecayScale(size: size, reverbTime: 2, preDelay: 0)
+        let short = ReverbDecayScale(size: size, reverbTime: 2, preDelay: 0.02)
+        let long = ReverbDecayScale(size: size, reverbTime: 2, preDelay: 1)
+        XCTAssertEqual(none.start, ReverbDecayScale.dryX)
+        XCTAssertGreaterThan(short.start - ReverbDecayScale.dryX, 8, "20 ms can be seen")
+        XCTAssertEqual(long.start, long.lastStart)
+        // PD moves the tail without changing its length.
+        XCTAssertEqual(none.x(2) - none.start, long.x(2) - long.start, accuracy: 0.001)
+        XCTAssertEqual(ReverbDecayScale.level(at: 2, reverbTime: 2, wet: 0), -60)
+        XCTAssertEqual(ReverbDecayScale.decibels(0.5), -6.02, accuracy: 0.01)
+        XCTAssertEqual(ReverbDecayScale.decibels(0), -60)
+    }
+
+    func testFilterGraphScale() {
+        typealias Scale = ReverbFilterScale
+        XCTAssertEqual(Scale.decibels(at: 80, highPass: 80, lowPass: 24_000), -3.01, accuracy: 0.01)
+        XCTAssertEqual(Scale.decibels(at: 16_000, highPass: 0, lowPass: 8_000), -18.13, accuracy: 0.01)
+        XCTAssertEqual(Scale.decibels(at: 20, highPass: 0, lowPass: 24_000), 0)
+        let scale = Scale(size: CGSize(width: 165, height: 66))
+        XCTAssertEqual(scale.parameter(at: 10, highPass: 0, lowPass: 24_000), .hpf)
+        XCTAssertEqual(scale.parameter(at: 160, highPass: 0, lowPass: 24_000), .lpf)
+        // The cutoff follows the pointer.
+        for (parameter, from, to) in [(ReverbParameter.hpf, Float(100), 400.0), (.lpf, 1_000, 6_000)] {
+            let points = Double(scale.x(to) - scale.x(Double(from)))
+            let fraction = ReverbFaderTaper.fraction(for: parameter, value: from) + points * scale.travelPerPoint(parameter)
+            XCTAssertEqual(Double(ReverbFaderTaper.value(for: parameter, fraction: fraction)), to, accuracy: to * 0.01)
+        }
     }
 }

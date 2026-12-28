@@ -16,6 +16,29 @@ logarithmic (HPF bottom and LPF top are Thru), RT logarithmic, PD square law
 (middle = 250 ms), WIDTH and MIX linear. WIDTH was added later; saved states
 without it load at 100 %.
 
+## Pictures
+
+Between the meters and the faders (editor 300 x 609).
+
+**Decay graph** (`ReverbDecayGraph`).
+Level up (0 to -60 dB), time across: the dry sound, the gap of PD, and the
+tail falling 60 dB in RT. The dry sound stays at the left and PD moves the
+whole reverb, its shape unchanged, on a square law (0 to 1 s over about a
+quarter of the width, so 20 ms can be seen). RT is linear in seconds from the
+reverb's start, on the shortest scale that holds it (0.25 to 60 s). MIX sets
+the heights; at 100 % the dry sound is an outline.
+Dragging sideways moves PD (left part) or RT (right part); ⌘ fine, ⌥-click
+resets. It draws the settings, not the sound playing: the 40 ms rise and the
+faster treble decay are left out.
+
+**FILTER** (`ReverbFilterGraph`): the response of HPF and LPF, 20 Hz to
+20 kHz, 0 to -30 dB, with a dot and the frequency at each cutoff in use. Dragging sideways
+moves the nearer cutoff, which follows the pointer.
+
+**WIDTH** (`ReverbWidthPicture`): the reverb as a fan in front of the
+listener, 4 degrees to each side at 0 % and 60 at 100 %. A symbol, not a
+measurement of the image. Dragging sideways moves WIDTH.
+
 ## Signal path
 
 Pre-delay (crossfades between delay times), two all-pass diffusers per side

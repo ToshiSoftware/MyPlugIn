@@ -260,6 +260,47 @@ final class DelayKernelTests: XCTestCase {
         XCTAssertEqual(DelayFaderTaper.faders(for: .pingPong), [.time, .feedback, .width, .mix])
     }
 
+    /// The graph's echoes are the ones the kernel makes.
+    func testPatternMatchesTheKernel() {
+        for mode in DelayMode.allCases {
+            for width in [Float(100), 40, 0] {
+                let pattern = DelayPattern.echoes(mode: mode, time: 0.1, feedback: 0.5,
+                                                  width: mode.usesWidth ? Double(width) / 100 : 0, end: 0.45)
+                for source in [DelayEcho.Source.left, .right, .both] {
+                    let echoes = pattern.filter { $0.source == source }
+                    if (source == .both) == (mode == .stereo) {
+                        XCTAssertTrue(echoes.isEmpty)
+                        continue
+                    }
+                    var expectedLeft = [Float](repeating: 0, count: 21_700)
+                    var expectedRight = expectedLeft
+                    for one in echoes {
+                        expectedLeft[Int((one.time * sampleRate).rounded())] = Float(one.left)
+                        expectedRight[Int((one.time * sampleRate).rounded())] = Float(one.right)
+                    }
+                    var inputLeft = [Float](repeating: 0, count: 21_700)
+                    var inputRight = inputLeft
+                    if source != .right { inputLeft[0] = 1 }
+                    if source != .left { inputRight[0] = 1 }
+                    let output = render(makeKernel(mode, [.width: width]), left: inputLeft, right: inputRight)
+                    let error = max(zip(output.left, expectedLeft).map { abs($0 - $1) }.max() ?? 1,
+                                    zip(output.right, expectedRight).map { abs($0 - $1) }.max() ?? 1)
+                    XCTAssertLessThan(error, 1e-5, "\(mode) \(source) \(width)")
+                }
+            }
+        }
+    }
+
+    func testPatternSpanShowsSeveralEchoes() {
+        for fraction in stride(from: 0.0, through: 1.0, by: 0.01) {
+            let time = Double(DelayFaderTaper.value(for: .time, fraction: fraction))
+            let shown = DelayPattern.span(time: time) / time
+            XCTAssertTrue((4.3...11).contains(shown), "\(time) \(shown)")
+        }
+        let many = DelayPattern.echoes(mode: .mono, time: 0.001, feedback: 1, width: 0, end: 0.005)
+        XCTAssertTrue((4...5).contains(many.count))
+    }
+
     func testRendersMuchFasterThanRealTime() {
         let kernel = makeKernel(.pingPong)
         let input = noise(seconds: 10)
